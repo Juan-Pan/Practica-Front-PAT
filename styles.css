@@ -1,0 +1,16 @@
+#aviso {
+    color: darkred;
+    background-color: lightpink;
+    border: 1px solid darkred;
+    padding: 10px;
+
+}
+
+#buttonSubmit {
+    background-color: lightblue;
+    border: 1px solid blue;
+}
+
+#buttonSubmit:hover {
+    background-color: lightcyan;
+}
