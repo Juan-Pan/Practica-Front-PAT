@@ -1,37 +1,44 @@
 <!DOCTYPE html>
 <html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Prueba</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.js">
+</head>
+
 <body>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="index.js">
 
-<h2>Text input fields</h2>
 
-<form>
-  <label for="fname">First name:</label><br>
-  <input type="text" id = "fname" name = "fname" required>
-  <br>
-  <label for="lname">Last name:</label><br>
-    <input type ="text" id = "lname" name = "lname" required>
-    
-    <br>
-  <label for = "email"> Correo Electronico: </label><br>
-    <input type = "email" id = "email" name = "email" required >
-    
-    <br>
-  <label for = "password"> Password: </label><br>
-    <input type = "password" id = "password" name = "password" required>
-    
-    <br>
-  <label for ="password2"> Repetir Contraseña: </label><br>
-  <input type = "password" id = "password2" name = "password2" required><br>
-  
-  <input type = "submit" value = "submit">
-  <br>
-  
-</form>
+  <h2>Text input fields</h2>
 
+  <form>
+    <label for="fname">First name:</label><br>
+    <input type="text" id="fname" name="fname" required>
+    <br>
+    <label for="lname">Last name:</label><br>
+    <input type="text" id="lname" name="lname" required>
+
+    <br>
+    <label for="email"> Correo Electronico: </label><br>
+    <input type="email" id="email" name="email" required>
+
+    <br>
+    <label for="password"> Password: </label><br>
+    <input type="password" id="password" name="password" required>
+
+    <br>
+    <label for="password2"> Repetir Contraseña: </label><br>
+    <input type="password" id="password2" name="password2" required><br>
+
+    <input type="submit" value="submit">
+    <br>
+
+  </form>
+  <button onclick="validatePassword()">Validar Contraseña</button>
 
 
 </body>
-</html>
 
+</html>
