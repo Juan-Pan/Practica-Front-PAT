@@ -1,4 +1,4 @@
-const API_BASE = "http:/localhost:8080/api"
+const API_BASE = "http://localhost:8080/api";
 
 function mostrarAviso(aviso) {
     const avisoEl = document.getElementById("aviso");
@@ -10,51 +10,65 @@ function mostrarAviso(aviso) {
     }
 }
 
-const formulario = document.getElementById("forumulario");
 
-// Ocultar aviso inicialmente
-document.getElementById("aviso").style.display = "none";
+const formulario = document.getElementById("form-login");
 
-formulario.addEventListener("submit", function (event) {
-    event.preventDefault();
+// Enviar al hacer submit
+formulario.addEventListener("submit", async function (event) {
+  event.preventDefault();
 
-    if (!formulario.checkValidity()) {
-        mostrarAviso("Por favor, complete todos los campos requeridos.");
-        return;
-    }
-//si compruebaPass es inicialmente false (entonces if statement seria verdad por el !)
-//entonces va a salir de la funcion por eso ponesmos retun para que salga 
-    if (!compruebaPass()) {
-        return;
-    }
+  // Validación HTML5 básica
+  if (!formulario.checkValidity()) {
+    formulario.reportValidity();
+    mostrarAviso("Rellene todos los campos requeridos");
+    return;
+  }
 
-    registrarUsuario(datosFormualario);
-    mostrarAviso("Formulario enviado correctamente.");
+  const login = {
+    email: formulario.email.value,
+    password: formulario.password.value
+  };
+
+  // Llamada al backend
+  await loginUsuario(login);
 });
 
-function compruebaPass() {
+async function loginUsuario(credentiales) {
+  try {
+    // Deshabilitar botón mientras se procesa (opcional)
+    const btn = formulario.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
 
-    if (formulario.password.value !== formulario.password2.value) {
-        mostrarAviso("Las contraseñas no coinciden.");
-        return false;
+    const respuesta = await fetch(`${API_BASE}/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentiales)
+    });
+
+    if (respuesta.ok) {
+      // El backend devuelve el usuario (sin password si usas @JsonIgnore)
+      const user = await respuesta.json();
+
+      // Guardar información útil del usuario (sin contraseña)
+      // Ten cuidado: preferible usar token; aquí sólo ejemplo simple
+      localStorage.setItem("user", JSON.stringify(user));
+
+      mostrarAviso("Inicio de sesión correcto");
+      // Redirigir a home
+      window.location.href = "home.html";
+    } else if (res.status === 401) {
+      mostrarAviso("Email o contraseña incorrectos");
+    } else if (res.status === 400) {
+      const text = await res.text();
+      mostrarAviso(text || "Petición inválida");
+    } else {
+      mostrarAviso("Error del servidor. Inténtalo más tarde.");
     }
-    if (formulario.password.value.length < 8){
-        mostrarAviso("La contraseña debe tener al menos 8 caracteres.");
-        return false;
-    }
-
-    mostrarAviso("Contraseñas válidas.");
-    return true;
-
-}
-document.getElementById("password2").addEventListener("keyup", compruebaPass);
-
-// Funcion para registrar usuario
-
-const datosFormualario = 
-{
-    nombre: document.getElementById("fname").value,
-    apellido: document.getElementById("lname").value,
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value
+  } catch (error) {
+    console.error("Error en loginUsuario:", error);
+    mostrarAviso("Error de red. Comprueba la conexión o el servidor.");
+  } finally {
+    const btn = formulario.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = false;
+  }
 }

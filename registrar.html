@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="registrar.js" defer></script>
+</head>
+
+<body>
+
+
+    <h2>Registrar</h2>
+
+    <form id = "formulario" novalidate>
+        <label for="fname">First name:</label><br>
+        <input type="text" id="fname" name="fname" required>
+        <br>
+        <label for="lname">Last name:</label><br>
+        <input type="text" id="lname" name="lname" required>
+
+        <br>
+        <label for="email"> Correo Electronico: </label><br>
+        <input type="email" id="email" name="email" required>
+
+        <br>
+        <label for="password"> Password: </label><br>
+        <input type="password" id="password" name="password" required>
+
+        <br>
+        <label for="password2"> Repetir Contraseña: </label><br>
+        <input type="password" id="password2" name="password2" required><br><br>
+
+        <button type="submit" id="buttonSubmit"> Enviar </button>
+        <br>
+        <br>
+    
+        <p id="aviso"></p>
+
+    
+
+    </form>
+
+
+
+</body>
+
+</html>
