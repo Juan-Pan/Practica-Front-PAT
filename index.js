@@ -56,10 +56,10 @@ async function loginUsuario(credentiales) {
       mostrarAviso("Inicio de sesión correcto");
       // Redirigir a home
       window.location.href = "home.html";
-    } else if (res.status === 401) {
+    } else if (respuesta.status === 401) {
       mostrarAviso("Email o contraseña incorrectos");
-    } else if (res.status === 400) {
-      const text = await res.text();
+    } else if (respuesta.status === 400) {
+      const text = await respuesta.text();
       mostrarAviso(text || "Petición inválida");
     } else {
       mostrarAviso("Error del servidor. Inténtalo más tarde.");

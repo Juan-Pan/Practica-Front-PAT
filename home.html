@@ -1,10 +1,85 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANA</title>
+    <title>Home | CRUD de usuarios</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Cada archivo JS tiene una responsabilidad distinta:
+         1) config -> constantes y estado compartido
+         2) dom    -> funciones de interfaz y renderizado
+         3) api    -> llamadas fetch y eventos principales -->
+    <script src="home-config.js" defer></script>
+    <script src="home-dom.js" defer></script>
+    <script src="home-api.js" defer></script>
 </head>
-<body>
-    <h1>Hola ana</h1>
+<body class="home-page">
+    <main class="home-shell">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Práctica Front-End</p>
+                <h1>Home con GET, PUT y DELETE</h1>
+                <p class="hero-copy">
+                    Esta pantalla está pensada para estudiar cómo consumir un backend con <strong>fetch</strong>.
+                    El flujo está separado en funciones pequeñas para que luego solo cambies la URL real del API.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <button id="btn-cargar" type="button">Cargar usuarios</button>
+                <a class="secondary-link" href="index.html">Volver al login</a>
+            </div>
+        </section>
+
+        <section class="layout-grid">
+            <article class="panel">
+                <h2>Formulario de edición</h2>
+                <p id="aviso" class="message" hidden></p>
+
+                <form id="form-user" novalidate>
+                    <label for="user-id">ID</label>
+                    <input id="user-id" name="id" type="number" min="1" placeholder="Se completa al seleccionar una fila" required>
+
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Nombre" required>
+
+                    <label for="apellido">Apellido</label>
+                    <input id="apellido" name="apellido" type="text" placeholder="Apellido" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" required>
+
+                    <div class="button-row">
+                        <button id="btn-guardar" type="submit">Guardar cambios</button>
+                        <button id="btn-limpiar" type="reset">Limpiar</button>
+                        <button id="btn-eliminar" type="button" class="danger">Eliminar</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="panel panel-wide">
+                <div class="table-header">
+                    <div>
+                        <h2>Listado de usuarios</h2>
+                        <p>Haz clic en una fila para cargar sus datos en el formulario.</p>
+                    </div>
+                    <span id="contador-usuarios">0 usuarios</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-usuarios"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
 </body>
 </html>
